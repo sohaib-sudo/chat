@@ -18,8 +18,8 @@ class Loginpage extends StatelessWidget {
             left: 100,
             child: Lottie.asset(
               'assets/icons/logo.json',
-              width: 200,
-              height: 200,
+              width: 230,
+              height: 230,
               fit: BoxFit.fill,
             repeat: true, // Set to false if you want it to play once
             reverse: false,

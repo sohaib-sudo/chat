@@ -1,5 +1,4 @@
 import 'package:chat/pages/loginpage.dart';
-import 'package:chat/pages/mainpage.dart';
 import 'package:flutter/material.dart';
 
 void main() {
