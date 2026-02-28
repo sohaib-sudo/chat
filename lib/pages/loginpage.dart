@@ -3,6 +3,41 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:chat/pages/mainpage.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:firebase_database/firebase_database.dart';
+
+Future<UserCredential> signInWithGoogle() async {
+  final googleUser = await GoogleSignIn().signIn();
+  if (googleUser == null) {
+    throw Exception('Sign-in aborted by user');
+  }
+
+  final googleAuth = await googleUser.authentication;
+
+  final credential = GoogleAuthProvider.credential(
+    accessToken: googleAuth.accessToken,
+    idToken: googleAuth.idToken,
+  );
+
+  final userCred = await FirebaseAuth.instance.signInWithCredential(credential);
+
+  final user = userCred.user;
+  if (user == null) {
+    throw Exception('Firebase user is null after sign-in');
+  }
+
+  // Write/update in Realtime Database
+  final db = FirebaseDatabase.instance;
+  await db.ref('users/${user.uid}').update({
+    'displayName': user.displayName ?? '',
+    'email': user.email ?? '',
+    'photoURL': user.photoURL ?? '',
+    'lastLoginAt': ServerValue.timestamp,
+  });
+
+  return userCred;
+}
 
 class Loginpage extends StatelessWidget {
   const Loginpage({super.key});
@@ -11,7 +46,6 @@ class Loginpage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
-        
         children: [
           Positioned(
             top: 200,
@@ -21,24 +55,36 @@ class Loginpage extends StatelessWidget {
               width: 230,
               height: 230,
               fit: BoxFit.fill,
-            repeat: true, // Set to false if you want it to play once
-            reverse: false,
-            animate: true,
-          ),
+              repeat: true, // Set to false if you want it to play once
+              reverse: false,
+              animate: true,
+            ),
           ),
           Positioned(
             top: 450,
             left: 120,
-            child: Text("Place Login", style: TextStyle(fontSize: 30, fontFamily: "round", fontWeight: FontWeight.bold),)
+            child: Text(
+              "Place Login",
+              style: TextStyle(
+                fontSize: 30,
+                fontFamily: "round",
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
 
           Positioned(
             top: 550,
             left: 60,
             child: GestureDetector(
-              onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => Mainpage()));
-                
+              onTap: () async {
+                await signInWithGoogle();
+                if (context.mounted) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Mainpage()),
+                  );
+                }
               },
               child: Container(
                 margin: const EdgeInsets.all(8),
@@ -59,20 +105,27 @@ class Loginpage extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Login with Google", style: TextStyle(fontSize: 20, fontFamily: "round", fontWeight: FontWeight.bold),),
+                    Text(
+                      "Login with Google",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontFamily: "round",
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     SizedBox(width: 10),
-                    Image.asset("assets/icons/google.png", height: 30, width: 30,)
+                    Image.asset(
+                      "assets/icons/google.png",
+                      height: 30,
+                      width: 30,
+                    ),
                   ],
                 ),
               ),
             ),
-          )
-          
-          
-          
+          ),
         ],
       ),
     );
   }
-
 }

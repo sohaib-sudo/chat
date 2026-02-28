@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "287041283066",
+    "firebase_url": "https://uber-driver-bd2c8-default-rtdb.firebaseio.com",
     "project_id": "uber-driver-bd2c8",
     "storage_bucket": "uber-driver-bd2c8.firebasestorage.app"
   },
@@ -13,6 +14,14 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "287041283066-5ns8c3nlcvvu8397aq3ioit1fg0qt1hq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.chat",
+            "certificate_hash": "1e8c052203ea13333c0039f9f8c74bfbe7162ac1"
+          }
+        },
         {
           "client_id": "287041283066-g677v1gh4ot4vee654ora5ufoe36sdtm.apps.googleusercontent.com",
           "client_type": 3

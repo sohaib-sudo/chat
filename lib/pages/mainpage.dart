@@ -1,5 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_database/firebase_database.dart';
+import 'package:chat/modules/friends.dart';
+
+final _usersRef = FirebaseDatabase.instance.ref('users');
+
+Stream<List<Friends>> friendsStream() {
+  final myUid = FirebaseAuth.instance.currentUser?.uid;
+
+  return _usersRef.onValue.map((event) {
+    final data = event.snapshot.value;
+    if (data is! Map) return <Friends>[];
+
+    final map = Map<String, dynamic>.from(data as Map);
+
+    final friends = <Friends>[];
+    map.forEach((uid, value) {
+      if (uid == myUid) return; // exclude yourself
+      if (value is Map) {
+        friends.add(Friends.fromMap(uid, Map<String, dynamic>.from(value)));
+      }
+    });
+
+    return friends;
+  });
+}
+
+final user = FirebaseAuth.instance.currentUser;
+final photoUrl = user?.photoURL;
 
 class Mainpage extends StatelessWidget {
   const Mainpage({super.key});
@@ -16,12 +45,13 @@ class Mainpage extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             color: const Color.fromARGB(255, 192, 189, 189),
           ),
-          child: SvgPicture.asset(
-            "assets/icons/user-svgrepo-com.svg",
-            fit: BoxFit.cover,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: photoUrl == null
+                ? const SizedBox.shrink()
+                : Image.network(photoUrl!, fit: BoxFit.cover),
           ),
         ),
-
         actions: [chatword(), SizedBox(width: 190), exit(), camera()],
       ),
       body: Stack(
