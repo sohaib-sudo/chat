@@ -22,7 +22,7 @@ class Mainpage extends StatelessWidget {
         
         actions: [
           chatword(),
-          SizedBox(width: 190),
+          SizedBox(width: 160),
           exit(),
           camera(),
         ],
@@ -31,15 +31,33 @@ class Mainpage extends StatelessWidget {
       body: Column(
         children: [
           SizedBox(height: 30),
-          search()
+          search(),
+          userimage()
         ],
       ),
+      
     );
+  }
+
+  Row userimage() {
+    return Row(
+          children: [
+            Container(
+              height: 90,
+              width: 90,
+              margin: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(100),
+                color: const Color.fromARGB(255, 194, 39, 39)
+              ),
+            )
+          ],
+        );
   }
 
   Container chatword() {
     return Container(
-          child: Text("Chats", style: TextStyle(fontSize: 20, fontFamily: "round", fontWeight: FontWeight.bold),)
+          child: Text("Chats", style: TextStyle(fontSize: 35, fontFamily: "round", fontWeight: FontWeight.bold),)
         );
   }
 
