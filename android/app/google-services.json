@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "287041283066",
+    "project_id": "uber-driver-bd2c8",
+    "storage_bucket": "uber-driver-bd2c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287041283066:android:10a71894b2a02e3107fa43",
+        "android_client_info": {
+          "package_name": "com.example.chat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "287041283066-g677v1gh4ot4vee654ora5ufoe36sdtm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbBjE5CmWHpWqkI6XZo0OKXA0HH7pIk6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "287041283066-g677v1gh4ot4vee654ora5ufoe36sdtm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287041283066:android:32cafb33dae190ad07fa43",
+        "android_client_info": {
+          "package_name": "com.example.uber"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "287041283066-g677v1gh4ot4vee654ora5ufoe36sdtm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbBjE5CmWHpWqkI6XZo0OKXA0HH7pIk6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "287041283066-g677v1gh4ot4vee654ora5ufoe36sdtm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

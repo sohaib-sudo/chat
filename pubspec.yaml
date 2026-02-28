@@ -35,6 +35,11 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  firebase_core: ^4.4.0
+  firebase_auth: ^6.1.4
+  cloud_firestore: ^6.1.2
+  firebase_storage: ^13.0.6
+  firebase_analytics: ^12.1.2
 
 dev_dependencies:
   flutter_test:
@@ -59,7 +64,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assests/icons/
+    - assets/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -75,6 +80,6 @@ flutter:
   fonts:
     - family: round
       fonts:
-        - asset: assests/fonts/Typo_Round_Bold_Demo.otf
-        - asset: assests/fonts/Typo_Round_Light_Demo.otf
-        - asset: assests/fonts/Typo_Round_Regular_Demo.otf
+        - asset: assets/fonts/Typo_Round_Bold_Demo.otf
+        - asset: assets/fonts/Typo_Round_Light_Demo.otf
+        - asset: assets/fonts/Typo_Round_Regular_Demo.otf

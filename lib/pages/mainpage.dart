@@ -8,33 +8,92 @@ class Mainpage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: Column(
-          
-        ),
 
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          height: 40,
+          width: 40,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: const Color.fromARGB(255, 192, 189, 189)
+          ),
+          child: SvgPicture.asset("assets/icons/user-svgrepo-com.svg", fit: BoxFit.cover)
+        ),
+        
         actions: [
-          Container(
-            margin: const EdgeInsets.all(8),
-            height: 40,
-            width: 40,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: const Color.fromARGB(255, 192, 189, 189)
-            ),
-            child: SvgPicture.asset("assests/icons/edit-4-svgrepo-com.svg", fit: BoxFit.cover)
-          )
-          Container(
-            margin: const EdgeInsets.all(8),
-            height: 40,
-            width: 40,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: const Color.fromARGB(255, 192, 189, 189)
-            ),
-            child: SvgPicture.asset("assests/icons/camera-svgrepo-com.svg", fit: BoxFit.cover)
-          )
+          chatword(),
+          SizedBox(width: 190),
+          exit(),
+          camera(),
+        ],
+
+      ),
+      body: Column(
+        children: [
+          SizedBox(height: 30),
+          search()
         ],
       ),
     );
+  }
+
+  Container chatword() {
+    return Container(
+          child: Text("Chats", style: TextStyle(fontSize: 20, fontFamily: "round", fontWeight: FontWeight.bold),)
+        );
+  }
+
+  GestureDetector exit() {
+    return GestureDetector(
+          onTap: () {
+            // Handle the tap event here
+          },
+          child: Container(
+            margin: const EdgeInsets.all(11),
+            height: 40,
+            width: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: const Color.fromARGB(255, 192, 189, 189)
+            ),
+            child: SvgPicture.asset("assets/icons/edit-4-svgrepo-com.svg", fit: BoxFit.cover)
+          ),
+        );
+  }
+
+  GestureDetector camera() {
+    return GestureDetector(
+          onTap: () {
+            // Handle the tap event here
+          },
+          child: Container(
+            margin: const EdgeInsets.all(8),
+            height: 40,
+            width: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: const Color.fromARGB(255, 192, 189, 189)
+            ),
+            child: SvgPicture.asset("assets/icons/camera-svgrepo-com.svg", fit: BoxFit.cover)
+          ),
+        );
+  }
+
+  Container search() {
+    return Container(
+          height: 100,
+          width: double.infinity,
+          margin: const EdgeInsets.all(8),
+          child: TextField(
+            style: const TextStyle(fontFamily: "round"),
+            decoration: InputDecoration(
+              hintText: "Search",
+              prefixIcon: const Icon(Icons.search),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(20)
+              )
+            ),
+          ),
+        );
   }
 }
